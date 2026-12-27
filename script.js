@@ -11,6 +11,7 @@ $('#yr').textContent = new Date().getFullYear();
 const phrases = ['Medallion lakehouses on AWS', 'Spark tuning on GCP Dataproc', 'CDC & data quality', 'Star-schema marts', 'Power BI dashboards'];
 let pi = 0, ci = 0, del = false;
 (function tick() {
+  if (!$('#typed')) return;
   const p = phrases[pi];
   $('#typed').textContent = p.slice(0, ci);
   if (!del && ci === p.length) { del = true; return setTimeout(tick, 1400); }
