@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shouvik De — Data Engineer | PySpark, AWS, GCP, Lakehouse</title>
-<meta name="description" content="Data Engineer with 3 years of experience building scalable PySpark, AWS Glue and GCP Dataproc pipelines, Medallion lakehouses and star-schema data marts.">
+<title>Shouvik De — Data Engineer & Analyst | Pipelines, Lakehouse, Power BI</title>
+<meta name="description" content="Data Engineer and analyst: PySpark, AWS Glue, GCP Dataproc, Medallion lakehouses, SQL and Power BI dashboards.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="nav">
-  <a class="logo" href="#top">Shouvik</a>
+  <a class="logo" href="#top">Shouvik<span>.de</span></a>
   <nav>
     <a href="#impact">Impact</a>
-    <a href="#systems">Systems</a>
+    <a href="#pipeline">Pipeline</a>
+    <a href="#projects">Projects</a>
     <a href="#experience">Experience</a>
     <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
     <a href="#contact">Contact</a>
   </nav>
   <div class="nav-right">
@@ -27,11 +27,11 @@
 <main id="top">
   <section class="hero">
     <p class="badge"><span class="dot"></span> Open to Data Engineering roles · New Delhi, India</p>
-    <h1>I build data pipelines that are <span class="grad">fast, cheap</span> and reliable.</h1>
-    <p class="lead"><strong>Shouvik De</strong> — Data Engineer, 3 years. I turn messy source systems into Medallion lakehouses and star-schema marts with <span id="typed" class="typed"></span><span class="cursor">|</span></p>
+    <h1>From raw data to <span class="grad">decisions</span> — pipelines and analysis that scale.</h1>
+    <p class="lead"><strong>Shouvik De</strong> — Data Engineer &amp; analyst, 3 years. I build Medallion lakehouses and star-schema marts, then turn them into dashboards business teams trust. Right now: <span id="typed" class="typed"></span><span class="cursor">|</span></p>
     <div class="cta">
-      <a class="btn" href="Shouvik_De_Resume.pdf" target="_blank" rel="noopener">Download Resume</a>
-      <a class="btn ghost" href="#systems">Explore my work</a>
+      <a class="btn" href="#projects">See projects &amp; dashboards</a>
+      <a class="btn ghost" href="Shouvik_De_Resume.pdf" target="_blank" rel="noopener">Resume</a>
       <a class="btn ghost" href="https://github.com/Shouvik078" target="_blank" rel="noopener">GitHub</a>
       <a class="btn ghost" href="https://www.linkedin.com/in/shouvik-de88" target="_blank" rel="noopener">LinkedIn</a>
     </div>
@@ -49,46 +49,19 @@
     </div>
   </section>
 
-  <section id="systems" class="reveal">
-    <h2>Systems I've built</h2>
-    <div class="cards">
-      <article class="card">
-        <h3>Hospitality Medallion Lakehouse</h3>
-        <p class="meta">Lemon Tree Hotels</p>
-        <p>Ingests 1M+ daily records from fragmented Property Management Systems into Bronze → Silver → Gold layers with schema validation, enrichment and dimensional modeling.</p>
-        <div class="tags"><span>PySpark</span><span>AWS Glue</span><span>S3</span><span>Redshift</span></div>
-      </article>
-      <article class="card">
-        <h3>CDC in the Silver layer</h3>
-        <p class="meta">Lemon Tree Hotels</p>
-        <p>Captures reservation inserts, updates and cancellations so business teams get reliable day-over-day variation analysis in daily reports.</p>
-        <div class="tags"><span>CDC</span><span>PySpark</span><span>Delta-style merges</span></div>
-      </article>
-      <article class="card">
-        <h3>Executive Star-Schema Marts</h3>
-        <p class="meta">Lemon Tree Hotels</p>
-        <p>Designed data marts powering year-over-year occupancy, revenue and budget dashboards across 140+ properties.</p>
-        <div class="tags"><span>Dimensional modeling</span><span>Redshift</span><span>Power BI</span></div>
-      </article>
-      <article class="card">
-        <h3>1.5B-Record Spark Platform</h3>
-        <p class="meta">TransUnion</p>
-        <p>Tuned Spark SQL on GCP Dataproc to process 1.5B monthly records, cutting processing time by 45%.</p>
-        <div class="tags"><span>Spark SQL</span><span>Dataproc</span><span>BigQuery</span></div>
-      </article>
-      <article class="card">
-        <h3>Data Quality Framework</h3>
-        <p class="meta">TransUnion</p>
-        <p>Python framework automating fill-rate reporting so analysts validate data against threshold limits without manual checks.</p>
-        <div class="tags"><span>Python</span><span>Data Quality</span></div>
-      </article>
-      <article class="card">
-        <h3>AWS → GCP Migration</h3>
-        <p class="meta">TransUnion</p>
-        <p>Migrated high-value credit and non-credit client portfolios from legacy AWS systems to a unified GCP platform with strict data integrity.</p>
-        <div class="tags"><span>Migration</span><span>AWS</span><span>GCP</span></div>
-      </article>
+  <section id="pipeline" class="reveal">
+    <h2>How I build a data platform <small>click a stage</small></h2>
+    <div class="flow" id="flow"></div>
+    <div class="flow-detail" id="flow-detail"></div>
+  </section>
+
+  <section id="projects" class="reveal">
+    <h2>Projects &amp; dashboards <small id="count"></small></h2>
+    <div class="toolbar">
+      <div class="filters" id="proj-filters"></div>
+      <input id="search" type="search" placeholder="Search tool or topic (e.g. Power BI, Spark)…" aria-label="Search projects">
     </div>
+    <div class="cards" id="proj-grid"><p class="muted">Loading projects…</p></div>
   </section>
 
   <section id="experience" class="reveal">
@@ -98,22 +71,27 @@
         <span class="when">Nov 2025 — Present</span>
         <h3>Data Engineer 1 · Lemon Tree Hotels</h3>
         <ul>
-          <li>Built PySpark / AWS Glue / S3 / Redshift pipelines for 1M+ daily records.</li>
-          <li>Cut pipeline runtime 40% and cloud cost 65% with partition pruning and broadcast joins.</li>
-          <li>Run CI/CD and monitoring for production data workloads at 99.9% reliability.</li>
+          <li>PySpark / AWS Glue / S3 / Redshift pipelines for 1M+ daily records.</li>
+          <li>Runtime −40%, cloud cost −65% through partition pruning and broadcast joins.</li>
+          <li>CI/CD and monitoring at 99.9% reliability.</li>
         </ul>
       </div>
       <div class="tl">
         <span class="when">Dec 2023 — Oct 2025</span>
         <h3>Data Engineering Analyst · TransUnion Global Technology Centre</h3>
         <ul>
-          <li>Optimized Spark SQL on GCP Dataproc for 1.5B records/month, 45% faster.</li>
-          <li>Built a secure email-decryption step inside the core ETL, improving delivery time 60%.</li>
-          <li>Earned the 2025 Q1 Performance Award.</li>
+          <li>Spark SQL on GCP Dataproc for 1.5B records/month, 45% faster.</li>
+          <li>Secure email-decryption step inside the core ETL, delivery time −60%.</li>
+          <li>2025 Q1 Performance Award.</li>
         </ul>
       </div>
       <div class="tl">
-        <span class="when">2019 — Jun 2023</span>
+        <span class="when">Internship</span>
+        <h3>Data Analytics Intern · United We Care</h3>
+        <ul><li>Data cleaning, EDA and Power BI / Excel dashboards (Walmart retail, Global Terrorism).</li></ul>
+      </div>
+      <div class="tl">
+        <span class="when">Jun 2023</span>
         <h3>B.Tech, Information Technology · Jalpaiguri Government Engineering College</h3>
         <ul><li>CGPA 8.8 / 10.</li></ul>
       </div>
@@ -126,14 +104,9 @@
     <div class="chips" id="skill-chips"></div>
   </section>
 
-  <section id="projects" class="reveal">
-    <h2>Projects <small>live from GitHub</small></h2>
-    <div class="cards" id="repos"><p class="muted">Loading repositories…</p></div>
-  </section>
-
   <section id="contact" class="reveal">
     <h2>Let's talk</h2>
-    <p class="lead">Hiring for a data engineering role? I'd like to hear about it.</p>
+    <p class="lead">Hiring for a data engineering or analytics role? I'd like to hear about it.</p>
     <div class="cta">
       <a class="btn" href="mailto:shouvikde88@gmail.com">shouvikde88@gmail.com</a>
       <a class="btn ghost" href="https://www.linkedin.com/in/shouvik-de88" target="_blank" rel="noopener">LinkedIn</a>
@@ -142,6 +115,13 @@
   </section>
 </main>
 <footer>© <span id="yr"></span> Shouvik De</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <button class="x" id="m-close" aria-label="Close">×</button>
+    <div id="m-body"></div>
+  </div>
+</div>
 <script src="script.js"></script>
 </body>
 </html>

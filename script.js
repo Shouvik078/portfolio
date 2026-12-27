@@ -1,34 +1,28 @@
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
 // Theme
 const root = document.documentElement;
 root.dataset.theme = localStorage.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-document.getElementById('theme').onclick = () => {
-  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  localStorage.theme = root.dataset.theme;
-};
-document.getElementById('yr').textContent = new Date().getFullYear();
+$('#theme').onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.theme = root.dataset.theme; };
+$('#yr').textContent = new Date().getFullYear();
 
 // Typed phrases
-const phrases = ['PySpark & Spark SQL', 'AWS Glue & Redshift', 'GCP Dataproc & BigQuery', 'CDC & data quality', 'CI/CD & monitoring'];
-const el = document.getElementById('typed');
+const phrases = ['Medallion lakehouses on AWS', 'Spark tuning on GCP Dataproc', 'CDC & data quality', 'Star-schema marts', 'Power BI dashboards'];
 let pi = 0, ci = 0, del = false;
 (function tick() {
   const p = phrases[pi];
-  el.textContent = p.slice(0, ci);
+  $('#typed').textContent = p.slice(0, ci);
   if (!del && ci === p.length) { del = true; return setTimeout(tick, 1400); }
   if (del && ci === 0) { del = false; pi = (pi + 1) % phrases.length; }
   ci += del ? -1 : 1;
   setTimeout(tick, del ? 35 : 70);
 })();
 
-// Scroll reveal + counters
+// Reveal + counters
 const count = n => {
-  const to = +n.dataset.to, dec = +(n.dataset.dec || 0), suf = n.dataset.suffix || '';
-  const t0 = performance.now();
-  const step = t => {
-    const k = Math.min((t - t0) / 1200, 1);
-    n.textContent = (to * (1 - Math.pow(1 - k, 3))).toFixed(dec) + suf;
-    if (k < 1) requestAnimationFrame(step);
-  };
+  const to = +n.dataset.to, dec = +(n.dataset.dec || 0), suf = n.dataset.suffix || '', t0 = performance.now();
+  const step = t => { const k = Math.min((t - t0) / 1200, 1); n.textContent = (to * (1 - Math.pow(1 - k, 3))).toFixed(dec) + suf; if (k < 1) requestAnimationFrame(step); };
   requestAnimationFrame(step);
 };
 const io = new IntersectionObserver(es => es.forEach(e => {
@@ -36,52 +30,99 @@ const io = new IntersectionObserver(es => es.forEach(e => {
   e.target.classList.add('in');
   e.target.querySelectorAll('[data-to]').forEach(count);
   io.unobserve(e.target);
-}), { threshold: .15 });
+}), { threshold: .1 });
 document.querySelectorAll('.reveal').forEach(s => io.observe(s));
-
-// Active nav link
 const links = [...document.querySelectorAll('.nav nav a')];
 const so = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
 }), { rootMargin: '-40% 0px -55% 0px' });
 document.querySelectorAll('section[id]').forEach(s => so.observe(s));
 
-// Skills with category filter
-const skills = {
-  Languages: ['Python', 'SQL', 'PySpark', 'UNIX / Shell'],
-  'Big Data': ['Apache Spark', 'Spark SQL', 'Catalyst Optimizer', 'ETL / ELT', 'Performance Tuning'],
-  Architecture: ['Medallion', 'Data Lakehouse', 'Data Warehouse', 'Dimensional Modeling', 'Star Schema', 'CDC', 'Data Migration'],
-  AWS: ['AWS Glue', 'S3', 'Redshift', 'Lambda', 'Step Functions', 'EC2'],
-  GCP: ['Cloud Storage', 'BigQuery', 'Dataproc'],
-  'Data & BI': ['MySQL', 'SQL Server', 'Pandas', 'NumPy', 'Power BI', 'Looker Studio'],
-  Practices: ['Git / GitHub', 'CI/CD', 'Data Quality', 'Monitoring', 'JIRA', 'Agile']
-};
-const fb = document.getElementById('skill-filters'), chips = document.getElementById('skill-chips');
-const show = cat => {
-  fb.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.textContent === cat));
-  const list = cat === 'All' ? Object.values(skills).flat() : skills[cat];
-  chips.innerHTML = list.map(s => `<span>${s}</span>`).join('');
-};
-['All', ...Object.keys(skills)].forEach(c => {
-  const b = document.createElement('button'); b.textContent = c; b.onclick = () => show(c); fb.append(b);
+// Pipeline explorer
+const stages = [
+  ['Sources', 'PMS systems, APIs, files, legacy AWS stores', 'Fragmented, inconsistent systems are the starting point. I profile them first, then land everything untouched.'],
+  ['Bronze', 'Raw ingestion · AWS Glue / S3', 'Append-only raw copy for replay and audit. 1M+ records a day land here.'],
+  ['Silver', 'Clean, validate, CDC · PySpark', 'Schema validation, enrichment and Change Data Capture track inserts, updates and cancellations.'],
+  ['Gold', 'Star-schema marts · Redshift / BigQuery', 'Facts and dimensions for occupancy, revenue and budget across 140+ properties.'],
+  ['Quality & CI/CD', 'Data-quality checks · monitoring · Git', 'Threshold-based fill-rate checks and CI/CD keep production at 99.9% reliability.'],
+  ['Insights', 'Power BI · Looker Studio · SQL', 'Executive dashboards and ad-hoc analysis on trusted, modelled data.']
+];
+const flow = $('#flow');
+stages.forEach((s, i) => {
+  const b = document.createElement('button');
+  b.className = 'stage'; b.innerHTML = `<i>${i + 1}</i>${esc(s[0])}`;
+  b.onclick = () => {
+    flow.querySelectorAll('.stage').forEach(x => x.classList.remove('on')); b.classList.add('on');
+    $('#flow-detail').innerHTML = `<h3>${esc(s[0])}</h3><p class="meta">${esc(s[1])}</p><p>${esc(s[2])}</p>`;
+  };
+  flow.append(b);
 });
-show('All');
+flow.firstChild.click();
 
-// Live GitHub repos
-const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-fetch('https://api.github.com/users/Shouvik078/repos?per_page=100&sort=pushed')
-  .then(r => { if (!r.ok) throw 0; return r.json(); })
-  .then(rs => {
-    const keep = rs.filter(r => !r.fork && r.name !== 'Shouvik078' && !/^(D1|program|Project|Python-Code|Jupyter-Notebook|DataSet)$/.test(r.name))
-      .sort((a, b) => (b.stargazers_count - a.stargazers_count) || (new Date(b.pushed_at) - new Date(a.pushed_at)))
-      .slice(0, 9);
-    document.getElementById('repos').innerHTML = keep.map(r => `
-      <a class="card" href="${esc(r.html_url)}" target="_blank" rel="noopener">
-        <h3>${esc(r.name.replace(/[-_]/g, ' '))}</h3>
-        <p>${esc(r.description || 'Data analysis project.')}</p>
-        <div class="tags">${r.language ? `<span>${esc(r.language)}</span>` : ''}<span>★ ${r.stargazers_count}</span><span>updated ${new Date(r.pushed_at).toLocaleDateString()}</span></div>
-      </a>`).join('') || '<p class="muted">No public projects yet.</p>';
-  })
-  .catch(() => {
-    document.getElementById('repos').innerHTML = '<p class="muted">Couldn\'t load GitHub right now — <a href="https://github.com/Shouvik078?tab=repositories" style="color:var(--acc)">see all repositories</a>.</p>';
+// Skills
+const skills = {
+  'Data Engineering': ['PySpark', 'Apache Spark', 'Spark SQL', 'ETL / ELT', 'Medallion', 'CDC', 'Data Lakehouse', 'Data Warehouse', 'Dimensional Modeling', 'Performance Tuning', 'Data Migration', 'Data Quality'],
+  Cloud: ['AWS Glue', 'S3', 'Redshift', 'Lambda', 'Step Functions', 'EC2', 'GCP Dataproc', 'BigQuery', 'Cloud Storage'],
+  'SQL & Databases': ['Window Functions', 'Joins', 'Subqueries', 'CTEs', 'MySQL', 'PostgreSQL', 'SQL Server'],
+  'Analysis & BI': ['Power BI', 'Power Query', 'DAX', 'M Language', 'Looker Studio', 'Superset', 'Excel', 'Google Sheets', 'EDA'],
+  Python: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn'],
+  Practices: ['Git / GitHub', 'CI/CD', 'Unix', 'JIRA', 'Agile', 'Presentation', 'Problem-solving']
+};
+const sf = $('#skill-filters'), chips = $('#skill-chips');
+const showSkills = cat => {
+  sf.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.textContent === cat));
+  chips.innerHTML = (cat === 'All' ? Object.values(skills).flat() : skills[cat]).map(s => `<span>${esc(s)}</span>`).join('');
+};
+['All', ...Object.keys(skills)].forEach(c => { const b = document.createElement('button'); b.textContent = c; b.onclick = () => showSkills(c); sf.append(b); });
+showSkills('All');
+
+// Projects (data/projects.json)
+let projects = [], cat = 'All', q = '';
+const grid = $('#proj-grid');
+const render = () => {
+  const list = projects.filter(p => (cat === 'All' || p.category === cat) &&
+    (!q || JSON.stringify([p.title, p.summary, p.tags, p.category]).toLowerCase().includes(q)));
+  $('#count').textContent = `${list.length} shown`;
+  grid.innerHTML = list.map(p => `
+    <article class="card click" tabindex="0" data-id="${esc(p.id)}">
+      ${p.images ? `<img class="thumb" loading="lazy" src="${esc(p.images[0])}" alt="${esc(p.title)} preview">` : ''}
+      <span class="kind">${esc(p.category)}</span>
+      <h3>${esc(p.title)}</h3><p class="meta">${esc(p.org)}</p>
+      <p>${esc(p.summary)}</p>
+      ${p.metrics ? `<div class="mini">${p.metrics.map(m => `<span><b>${esc(m[0])}</b> ${esc(m[1])}</span>`).join('')}</div>` : ''}
+      <div class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>
+    </article>`).join('') || '<p class="muted">No match.</p>';
+};
+const open = p => {
+  const imgs = p.images || [];
+  $('#m-body').innerHTML = `
+    <span class="kind">${esc(p.category)}</span><h2 id="m-title">${esc(p.title)}</h2><p class="meta">${esc(p.org)}</p>
+    <p>${esc(p.summary)}</p>
+    <ul>${(p.details || []).map(d => `<li>${esc(d)}</li>`).join('')}</ul>
+    ${p.embed ? `<div class="embed"><iframe title="${esc(p.title)} live report" src="${esc(p.embed)}" allowfullscreen loading="lazy"></iframe></div>` : ''}
+    ${imgs.length ? `<div class="gal">${imgs.map((s, i) => `<figure><img loading="lazy" src="${esc(s)}" alt="${esc((p.captions || [])[i] || p.title)}"><figcaption>${esc((p.captions || [])[i] || '')}</figcaption></figure>`).join('')}</div>` : ''}
+    <div class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>
+    <div class="cta">
+      ${p.repo ? `<a class="btn small" href="${esc(p.repo)}" target="_blank" rel="noopener">View code</a>` : ''}
+      ${p.pbix ? `<a class="btn small ghost" href="${esc(p.pbix)}" target="_blank" rel="noopener">Download .pbix</a>` : ''}
+    </div>`;
+  $('#modal').hidden = false; document.body.style.overflow = 'hidden';
+};
+const close = () => { $('#modal').hidden = true; document.body.style.overflow = ''; $('#m-body').innerHTML = ''; };
+$('#m-close').onclick = close;
+$('#modal').onclick = e => { if (e.target.id === 'modal') close(); };
+addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+grid.addEventListener('click', e => { const c = e.target.closest('.card'); if (c) open(projects.find(p => p.id === c.dataset.id)); });
+grid.addEventListener('keydown', e => { if (e.key === 'Enter') e.target.click?.(); });
+$('#search').oninput = e => { q = e.target.value.trim().toLowerCase(); render(); };
+
+fetch('data/projects.json').then(r => r.json()).then(d => {
+  projects = d;
+  const pf = $('#proj-filters');
+  ['All', ...new Set(d.map(p => p.category))].forEach(c => {
+    const b = document.createElement('button'); b.textContent = c; b.className = c === 'All' ? 'on' : '';
+    b.onclick = () => { cat = c; pf.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); render(); };
+    pf.append(b);
   });
+  render();
+}).catch(() => { grid.innerHTML = '<p class="muted">Couldn\'t load projects. <a href="https://github.com/Shouvik078?tab=repositories" style="color:var(--acc)">See GitHub</a>.</p>'; });

@@ -1,0 +1,156 @@
+[
+  {
+    "id": "medallion",
+    "title": "Hospitality Medallion Lakehouse",
+    "category": "Data Engineering",
+    "org": "Lemon Tree Hotels · 2025–now",
+    "summary": "Bronze → Silver → Gold pipelines ingesting 1M+ daily records from fragmented Property Management Systems.",
+    "details": [
+      "Schema validation, enrichment and dimensional modeling between layers.",
+      "Partition pruning and broadcast joins cut pipeline runtime by 40% and cloud cost by 65%.",
+      "CI/CD and monitoring keep production at 99.9% reliability."
+    ],
+    "tags": ["PySpark", "AWS Glue", "S3", "Redshift", "Medallion"],
+    "metrics": [["1M+", "records / day"], ["-65%", "cloud cost"], ["-40%", "runtime"]]
+  },
+  {
+    "id": "cdc",
+    "title": "CDC for Reservation Analytics",
+    "category": "Data Engineering",
+    "org": "Lemon Tree Hotels",
+    "summary": "Change Data Capture in the Silver layer tracking reservation inserts, updates and cancellations.",
+    "details": [
+      "Built with data and business teams to power day-over-day variation reports.",
+      "Gives analysts trustworthy history instead of overwritten snapshots."
+    ],
+    "tags": ["CDC", "PySpark", "SQL"],
+    "metrics": [["Daily", "variation reports"]]
+  },
+  {
+    "id": "marts",
+    "title": "Executive Star-Schema Data Marts",
+    "category": "Data Engineering",
+    "org": "Lemon Tree Hotels",
+    "summary": "Dimensional marts for occupancy, revenue and budget analysis across 140+ properties.",
+    "details": ["Fact and dimension design for reliable year-over-year comparison.", "Feeds executive dashboards."],
+    "tags": ["Star Schema", "Redshift", "Power BI"],
+    "metrics": [["140+", "properties"]]
+  },
+  {
+    "id": "spark-gcp",
+    "title": "1.5B-Record Spark Pipeline on GCP",
+    "category": "Data Engineering",
+    "org": "TransUnion · 2023–2025",
+    "summary": "Spark SQL data flows on Dataproc tuned to process 1.5B records a month, 45% faster.",
+    "details": ["Spark configuration tuning and query optimization.", "Part of the core ETL delivering client data products."],
+    "tags": ["Spark SQL", "Dataproc", "BigQuery", "GCP"],
+    "metrics": [["1.5B", "records / month"], ["-45%", "runtime"]]
+  },
+  {
+    "id": "dq",
+    "title": "Python Data Quality Framework",
+    "category": "Data Engineering",
+    "org": "TransUnion",
+    "summary": "Automated fill-rate generation and reporting so analysts validate data against tolerated thresholds.",
+    "details": ["Replaced manual checks with repeatable, threshold-based reports."],
+    "tags": ["Python", "Data Quality"],
+    "metrics": [["Auto", "fill-rate reports"]]
+  },
+  {
+    "id": "migration",
+    "title": "AWS → GCP Portfolio Migration",
+    "category": "Data Engineering",
+    "org": "TransUnion",
+    "summary": "Migrated credit and non-credit client portfolios from legacy AWS systems to a unified GCP platform.",
+    "details": ["Strict data-integrity checks throughout; compliance-driven pipelines for sensitive data."],
+    "tags": ["Migration", "AWS", "GCP"],
+    "metrics": [["-60%", "delivery time (ETL step)"]]
+  },
+  {
+    "id": "gtd",
+    "title": "Global Terrorism Analysis",
+    "category": "Power BI",
+    "org": "Internship project",
+    "summary": "ETL and EDA on the Global Terrorism Database, published as an interactive Power BI report.",
+    "details": ["Data cleaning and modeling in Power Query, relationships in a star-style data model.", "Download the .pbix to explore it in Power BI Desktop."],
+    "tags": ["Power BI", "Power Query", "DAX", "EDA", "Excel"],
+    "images": ["assets/gtd-dashboard.png", "assets/gtd-model.png"],
+    "captions": ["Final dashboard", "Power BI data model"],
+    "repo": "https://github.com/Shouvik078/Exploratory-Data-Analysis-On-Global-Terrorism",
+    "pbix": "https://github.com/Shouvik078/Exploratory-Data-Analysis-On-Global-Terrorism/raw/main/Shouvik_GTD_ETL%20-%20EDA.pbix",
+    "embed": ""
+  },
+  {
+    "id": "university",
+    "title": "University Success Analysis",
+    "category": "Power BI",
+    "org": "Capstone project",
+    "summary": "Capstone analysis of university outcomes with a Power BI dashboard, Excel model, MECE framing and a presentation.",
+    "details": ["Includes the report, PPT, Excel EDA workbook and Power BI file."],
+    "tags": ["Power BI", "Excel", "EDA", "Presentation"],
+    "images": ["assets/uni-dashboard.png", "assets/uni-model.png"],
+    "captions": ["Dashboard", "Power BI data model"],
+    "repo": "https://github.com/Shouvik078/University-Success-Analysis",
+    "pbix": "https://github.com/Shouvik078/University-Success-Analysis/raw/main/Solution/Capstone_Project_Power_BI_Shouvik.pbix",
+    "embed": ""
+  },
+  {
+    "id": "health",
+    "title": "US Healthcare Analysis",
+    "category": "Power BI",
+    "org": "Power BI dashboard",
+    "summary": "Data modeling and visualization of a large US healthcare dataset.",
+    "details": ["Multi-page Power BI dashboard built on a ~25 MB raw dataset."],
+    "tags": ["Power BI", "Data Modeling", "Visualization"],
+    "images": ["assets/health-1.png", "assets/health-2.png", "assets/health-3.png"],
+    "captions": ["Overview", "Page 2", "Page 3"],
+    "repo": "https://github.com/Shouvik078/US-Health-Care-Analysis",
+    "pbix": "https://github.com/Shouvik078/US-Health-Care-Analysis/raw/main/Dashboard.pbix",
+    "embed": ""
+  },
+  {
+    "id": "walmart",
+    "title": "Retail Analytics — Walmart Sales",
+    "category": "Power BI",
+    "org": "Internship project",
+    "summary": "Sales, profit, discount and shipping analysis across markets, regions and product categories.",
+    "details": ["Excel and Power BI dashboards plus a written report."],
+    "tags": ["Power BI", "Excel", "EDA", "Data Cleaning"],
+    "images": ["assets/walmart-excel.png"],
+    "captions": ["Excel dashboard"],
+    "repo": "https://github.com/Shouvik078/Retail-Analytics-Walmart-Data",
+    "embed": ""
+  },
+  {
+    "id": "spotify",
+    "title": "Spotify Tracks Analysis 2022–23",
+    "category": "SQL",
+    "org": "SQL project",
+    "summary": "181K-record, 21-column Spotify dataset cleaned and analysed with MySQL (DDL, DML and EDA queries).",
+    "details": ["Schema design, cleaned dataset and a Q&A query set with a written report."],
+    "tags": ["MySQL", "SQL", "EDA", "DDL/DML"],
+    "images": ["assets/spotify-schema.jpg"],
+    "captions": ["Database schema"],
+    "repo": "https://github.com/Shouvik078/Spotify-tracks-analysis-2022-23"
+  },
+  {
+    "id": "clique",
+    "title": "Clique Bait — SQL + Excel Dashboard",
+    "category": "SQL",
+    "org": "SQL case study",
+    "summary": "Digital marketing analysis answered in SQL and presented as an Excel dashboard.",
+    "details": ["Funnel and campaign-style questions solved with SQL."],
+    "tags": ["SQL", "Excel Dashboard", "Data Analysis"],
+    "repo": "https://github.com/Shouvik078/Clique_Bait_SQL_Project"
+  },
+  {
+    "id": "pyclean",
+    "title": "Data Cleaning with Python",
+    "category": "Python",
+    "org": "Python project",
+    "summary": "Cleaning and exploring raw data with Pandas and NumPy.",
+    "details": ["Handling missing values, types and duplicates before analysis."],
+    "tags": ["Python", "Pandas", "NumPy", "EDA"],
+    "repo": "https://github.com/Shouvik078?tab=repositories"
+  }
+]
