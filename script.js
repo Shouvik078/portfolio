@@ -128,7 +128,7 @@ fetch('data/projects.json').then(r => r.json()).then(d => {
 }).catch(() => { grid.innerHTML = '<p class="muted">Couldn\'t load projects. <a href="https://github.com/Shouvik078?tab=repositories" style="color:var(--acc)">See GitHub</a>.</p>'; });
 
 // Scroll progress + guided tour (like a slide counter)
-const order = ['home', 'impact', 'experience', 'pipeline', 'projects', 'skills', 'contact'].filter(id => document.getElementById(id));
+const order = ['home', 'impact', 'experience', 'education', 'pipeline', 'projects', 'skills', 'contact'].filter(id => document.getElementById(id));
 let cur = 0;
 const tourEl = $('#tour');
 const upd = () => {
