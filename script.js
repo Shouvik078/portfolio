@@ -126,3 +126,18 @@ fetch('data/projects.json').then(r => r.json()).then(d => {
   });
   render();
 }).catch(() => { grid.innerHTML = '<p class="muted">Couldn\'t load projects. <a href="https://github.com/Shouvik078?tab=repositories" style="color:var(--acc)">See GitHub</a>.</p>'; });
+
+// Scroll progress + guided tour (like a slide counter)
+const order = ['home', 'impact', 'pipeline', 'projects', 'experience', 'skills', 'contact'].filter(id => document.getElementById(id));
+let cur = 0;
+const tourEl = $('#tour');
+const upd = () => {
+  const h = document.documentElement;
+  $('#progress').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  const mid = innerHeight * .4;
+  order.forEach((id, i) => { if (document.getElementById(id).getBoundingClientRect().top <= mid) cur = i; });
+  tourEl.textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(order.length).padStart(2, '0');
+  $('#next').lastChild.textContent = cur === order.length - 1 ? ' Top ↑' : ' Next ↓';
+};
+addEventListener('scroll', upd, { passive: true }); upd();
+$('#next').onclick = () => document.getElementById(order[cur === order.length - 1 ? 0 : cur + 1]).scrollIntoView({ behavior: 'smooth' });

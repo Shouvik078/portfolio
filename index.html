@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="progress"></div>
 <header class="nav">
   <a class="logo" href="#top">Shouvik<span>.de</span></a>
   <nav>
@@ -25,16 +26,25 @@
 </header>
 
 <main id="top">
-  <section class="hero">
-    <p class="badge"><span class="dot"></span> Open to Data Engineering roles · New Delhi, India</p>
-    <h1>From raw data to <span class="grad">decisions</span> — pipelines and analysis that scale.</h1>
-    <p class="lead"><strong>Shouvik De</strong> — Data Engineer &amp; analyst, 3 years. I build Medallion lakehouses and star-schema marts, then turn them into dashboards business teams trust. Right now: <span id="typed" class="typed"></span><span class="cursor">|</span></p>
-    <div class="cta">
-      <a class="btn" href="#projects">See projects &amp; dashboards</a>
-      <a class="btn ghost" href="Shouvik_De_Resume.pdf" target="_blank" rel="noopener">Resume</a>
-      <a class="btn ghost" href="https://github.com/Shouvik078" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/shouvik-de88" target="_blank" rel="noopener">LinkedIn</a>
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <p class="badge"><span class="dot"></span> Open to Data Engineering roles · New Delhi, India</p>
+      <h1>I build data pipelines that turn raw data into <span class="grad">decisions</span>.</h1>
+      <p class="lead"><strong>Shouvik De</strong> — Data Engineer, 3 years. Medallion lakehouses on AWS, Spark at 1.5B records a month on GCP, star-schema marts and Power BI dashboards. Right now: <span id="typed" class="typed"></span><span class="cursor">|</span></p>
+      <div class="cta">
+        <a class="btn" href="Shouvik_De_Resume.pdf" target="_blank" rel="noopener">Download Resume</a>
+        <a class="btn ghost" href="#projects">Explore projects</a>
+        <a class="btn ghost" href="https://github.com/Shouvik078" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/shouvik-de32/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn ghost" href="mailto:shouvikde88@gmail.com">Email</a>
+      </div>
     </div>
+    <figure class="portrait">
+      <img src="assets/shouvik.jpg" alt="Shouvik De, Data Engineer" width="720" height="900" fetchpriority="high">
+      <span class="chip c1"><b>3 yrs</b> Data engineering</span>
+      <span class="chip c2"><b>1.5B</b> records / month</span>
+      <span class="chip c3"><b>-65%</b> cloud cost</span>
+    </figure>
   </section>
 
   <section id="impact" class="reveal">
@@ -109,7 +119,7 @@
     <p class="lead">Hiring for a data engineering or analytics role? I'd like to hear about it.</p>
     <div class="cta">
       <a class="btn" href="mailto:shouvikde88@gmail.com">shouvikde88@gmail.com</a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/shouvik-de88" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/shouvik-de32/" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn ghost" href="https://github.com/Shouvik078" target="_blank" rel="noopener">GitHub</a>
     </div>
   </section>
@@ -122,6 +132,7 @@
     <div id="m-body"></div>
   </div>
 </div>
+<button id="next" class="next" aria-label="Next section"><span id="tour">01 / 06</span> Next ↓</button>
 <script src="script.js"></script>
 </body>
 </html>
