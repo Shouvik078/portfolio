@@ -8,7 +8,16 @@ $('#theme').onclick = () => { root.dataset.theme = root.dataset.theme === 'dark'
 $('#yr').textContent = new Date().getFullYear();
 
 // Typed phrases
-const phrases = ['Medallion lakehouses on AWS', 'Spark tuning on GCP Dataproc', 'CDC & data quality', 'Star-schema marts', 'Power BI dashboards'];
+const phrases = [
+  'Building Medallion lakehouses (Bronze → Silver → Gold)',
+  'PySpark & Spark SQL performance tuning',
+  'ETL/ELT pipelines on AWS Glue & GCP Dataproc',
+  'Change Data Capture & incremental loads',
+  'Star-schema data modeling & marts',
+  'Data quality, validation & reconciliation',
+  'SQL analytics, window functions & EDA',
+  'Power BI dashboards & KPI reporting'
+];
 let pi = 0, ci = 0, del = false;
 (function tick() {
   if (!$('#typed')) return;
